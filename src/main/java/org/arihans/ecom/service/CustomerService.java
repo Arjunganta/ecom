@@ -1,5 +1,6 @@
 package org.arihans.ecom.service;
 
+import org.arihans.audit.Audit;
 import org.arihans.ecom.model.Customer;
 import org.arihans.ecom.model.LoginResponseDTO;
 import org.arihans.ecom.repository.CustomerRepository;
@@ -20,7 +21,9 @@ public class CustomerService {
         this.jwtService = jwtService;
     }
 
+    @Audit
     public Long registerCustomer(Customer customer){
+        System.out.println("Registering customer = " + customer.getName());
        String hashedPassword = passwordEncoder.encode(customer.getPassword());
        customer.setPassword(hashedPassword);
        return  customerRepository.save(customer);

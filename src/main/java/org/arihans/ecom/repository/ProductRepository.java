@@ -87,9 +87,23 @@ public class ProductRepository {
             });
             return products;
         } catch (DataAccessException dataAccessException) {
-            logger.error("Error while fetching products " + dataAccessException.getClass().getName());
+            logger.error("Error while fetching products {}", dataAccessException.getClass().getName());
             throw dataAccessException;
 
         }
     }
+
+    public void updateQuantity(long productId,long purchasedQuantity) {
+        int rowsAffected =   jdbcTemplate.update("update products set stock=stock-? where product_id=? AND stock>=?",
+                   purchasedQuantity,productId,purchasedQuantity);
+        if(rowsAffected == 0){
+            throw new RuntimeException("Insufficient stock or product not found.");
+        }
+    }
+
+    public void restoreQuantity(long productId, long quantity) {
+        jdbcTemplate.update("update products set stock = stock + ? where product_id = ?",
+                quantity, productId);
+    }
+
 }

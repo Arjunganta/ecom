@@ -15,6 +15,7 @@ import org.springframework.stereotype.Repository;
 import java.sql.*;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 @Repository
 public class CartRepository {
@@ -38,7 +39,7 @@ public class CartRepository {
         return Objects.requireNonNull(keyHolder.getKey().longValue());
     }
 
-    public Long fetchCart(Long customerId) {
+    public Optional<Long> fetchCart(Long customerId) {
        try {
            Cart cart = jdbcTemplate.queryForObject("select * from cart where customer_id=?", new RowMapper<Cart>() {
                @Override
@@ -49,10 +50,10 @@ public class CartRepository {
                    return cart;
                }
            }, customerId);
-           return cart.getCartId();
+           return Optional.ofNullable(cart.getCartId());
        }
        catch(EmptyResultDataAccessException emptyResultDataAccessException){
-           return null;
+           return Optional.empty();
        }
     }
 
