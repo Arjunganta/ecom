@@ -27,12 +27,12 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<?> handleDataAccessException(DataIntegrityViolationException dataIntegrityViolationException){
+    public ResponseEntity<String> handleDataAccessException(DataIntegrityViolationException dataIntegrityViolationException){
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Please check the request and try again");
     }
 
     @ExceptionHandler(DataAccessException.class)
-    public ResponseEntity<?> handleDataAccessException(DataAccessException dataAccessException){
+    public ResponseEntity<String> handleDataAccessException(DataAccessException dataAccessException){
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Please check the request and try again");
     }
 

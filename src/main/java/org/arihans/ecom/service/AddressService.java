@@ -8,10 +8,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class AddressService {
 
+
     private final AddressRepository addressRepository;
 
-    public AddressService(@Autowired AddressRepository addressRepository, @Autowired JwtService jwtService){
+    public AddressService(@Autowired AddressRepository
+                                  addressRepository, @Autowired JwtService jwtService){
         this.addressRepository = addressRepository;
+
     }
 
     public String addAddress(Adressess address){

@@ -40,4 +40,8 @@ public class OrderRepository {
         },keyHolder);
         return Objects.requireNonNull(keyHolder.getKey()).longValue();
     }
+
+    public void updateStatus(long orderId, String status) {
+        jdbcTemplate.update("update orders set status = ? where order_id = ?", status, orderId);
+    }
 }

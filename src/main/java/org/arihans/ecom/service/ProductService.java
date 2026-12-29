@@ -35,4 +35,14 @@ public class ProductService {
     public List<Product> getProducts() {
         return productRepository.findAll();
     }
+
+    public void updateProductQuantity(long productId,long purchasedQuantity){
+
+        productRepository.updateQuantity(productId,purchasedQuantity);
+    }
+
+    public void restoreProductQuantity(long productId, long quantity) {
+        productRepository.restoreQuantity(productId, quantity); // use your repository's name
+    }
+
 }

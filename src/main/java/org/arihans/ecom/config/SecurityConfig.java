@@ -25,8 +25,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity security){
       return  security.csrf(csrf->csrf.disable())
                 .authorizeHttpRequests(auth->
-                        auth.requestMatchers("/h2-console/**").permitAll()
-                                .requestMatchers("/customer/register", "/login").permitAll()
+                        auth.requestMatchers("/h2-console/**","/actuator/**").permitAll()
+                                .requestMatchers("/customer/register", "/login","/getInvoice").permitAll()
                         .anyRequest().authenticated())
               .headers(headers -> headers
                       .frameOptions(frameOptions -> frameOptions.sameOrigin())
